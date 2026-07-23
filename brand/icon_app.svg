@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+
+  <!-- ── Gradients ─────────────────────────────────────────── -->
+
+  <linearGradient id="bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+    <stop offset="0%"   stop-color="#06091C"/>
+    <stop offset="50%"  stop-color="#0C1030"/>
+    <stop offset="100%" stop-color="#160840"/>
+  </linearGradient>
+
+  <radialGradient id="ambientBlue" cx="512" cy="460" r="360" gradientUnits="userSpaceOnUse">
+    <stop offset="0%"   stop-color="#1A4FCE" stop-opacity="0.22"/>
+    <stop offset="70%"  stop-color="#0D1A60" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#060919" stop-opacity="0"/>
+  </radialGradient>
+
+  <linearGradient id="capGrad" x1="364" y1="318" x2="660" y2="512" gradientUnits="userSpaceOnUse">
+    <stop offset="0%"   stop-color="#00E5FF"/>
+    <stop offset="48%"  stop-color="#2979FF"/>
+    <stop offset="100%" stop-color="#6C1FFF"/>
+  </linearGradient>
+
+  <linearGradient id="bubbleGrad" x1="388" y1="540" x2="636" y2="692" gradientUnits="userSpaceOnUse">
+    <stop offset="0%"   stop-color="#2962FF"/>
+    <stop offset="100%" stop-color="#651FFF"/>
+  </linearGradient>
+
+  <radialGradient id="orbGrad" cx="50%" cy="35%" r="65%">
+    <stop offset="0%"   stop-color="#40C4FF"/>
+    <stop offset="100%" stop-color="#1565C0"/>
+  </radialGradient>
+
+  <radialGradient id="nodeCyan" cx="35%" cy="30%" r="70%">
+    <stop offset="0%"   stop-color="#80DEEA"/>
+    <stop offset="100%" stop-color="#00838F"/>
+  </radialGradient>
+
+  <radialGradient id="nodePurple" cx="35%" cy="30%" r="70%">
+    <stop offset="0%"   stop-color="#CE93D8"/>
+    <stop offset="100%" stop-color="#6A1B9A"/>
+  </radialGradient>
+
+  <linearGradient id="glassShine" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+  </linearGradient>
+
+  <!-- ── Filters ────────────────────────────────────────────── -->
+
+  <!-- Soft glow for lines and nodes -->
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- Strong glow for central orb and top node -->
+  <filter id="glowStrong" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- Ultra glow for ambient background pulse -->
+  <filter id="glowUltra" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="32" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- Line glow -->
+  <filter id="lineGlow" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- Gold glow for tassel -->
+  <filter id="goldGlow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/>
+    <feColorMatrix type="matrix"
+      values="1.2 0.4 0 0 0   0.8 0.8 0 0 0   0 0.1 0.2 0 0   0 0 0 0.8 0"
+      in="blur" result="goldBlur"/>
+    <feMerge><feMergeNode in="goldBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- Clip to rounded square -->
+  <clipPath id="iconRound">
+    <rect width="1024" height="1024" rx="230"/>
+  </clipPath>
+
+</defs>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LAYER 1 — BACKGROUND
+═══════════════════════════════════════════════════════════ -->
+<g clip-path="url(#iconRound)">
+
+  <!-- Base gradient -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Central ambient glow pulse -->
+  <ellipse cx="512" cy="460" rx="340" ry="310" fill="url(#ambientBlue)"/>
+
+  <!-- Top-left corner violet tint -->
+  <radialGradient id="cornerViolet" cx="0" cy="0" r="400" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#3F1DCB" stop-opacity="0.12"/>
+    <stop offset="100%" stop-color="#3F1DCB" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1024" height="1024" fill="url(#cornerViolet)"/>
+
+  <!-- Bottom-right teal tint -->
+  <radialGradient id="cornerTeal" cx="1024" cy="1024" r="420" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#006064" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="#006064" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1024" height="1024" fill="url(#cornerTeal)"/>
+
+  <!-- Subtle dot grid -->
+  <g opacity="0.055" fill="#90CAF9">
+    <circle cx="128" cy="128" r="2.8"/><circle cx="256" cy="128" r="2.8"/>
+    <circle cx="384" cy="128" r="2.8"/><circle cx="512" cy="128" r="2.8"/>
+    <circle cx="640" cy="128" r="2.8"/><circle cx="768" cy="128" r="2.8"/>
+    <circle cx="896" cy="128" r="2.8"/>
+    <circle cx="64"  cy="256" r="2.8"/><circle cx="192" cy="256" r="2.8"/>
+    <circle cx="320" cy="256" r="2.8"/><circle cx="448" cy="256" r="2.8"/>
+    <circle cx="576" cy="256" r="2.8"/><circle cx="704" cy="256" r="2.8"/>
+    <circle cx="832" cy="256" r="2.8"/><circle cx="960" cy="256" r="2.8"/>
+    <circle cx="128" cy="384" r="2.8"/><circle cx="256" cy="384" r="2.8"/>
+    <circle cx="384" cy="384" r="2.8"/><circle cx="512" cy="384" r="2.8"/>
+    <circle cx="640" cy="384" r="2.8"/><circle cx="768" cy="384" r="2.8"/>
+    <circle cx="896" cy="384" r="2.8"/>
+    <circle cx="64"  cy="512" r="2.8"/><circle cx="192" cy="512" r="2.8"/>
+    <circle cx="320" cy="512" r="2.8"/><circle cx="448" cy="512" r="2.8"/>
+    <circle cx="576" cy="512" r="2.8"/><circle cx="704" cy="512" r="2.8"/>
+    <circle cx="832" cy="512" r="2.8"/><circle cx="960" cy="512" r="2.8"/>
+    <circle cx="128" cy="640" r="2.8"/><circle cx="256" cy="640" r="2.8"/>
+    <circle cx="384" cy="640" r="2.8"/><circle cx="512" cy="640" r="2.8"/>
+    <circle cx="640" cy="640" r="2.8"/><circle cx="768" cy="640" r="2.8"/>
+    <circle cx="896" cy="640" r="2.8"/>
+    <circle cx="64"  cy="768" r="2.8"/><circle cx="192" cy="768" r="2.8"/>
+    <circle cx="320" cy="768" r="2.8"/><circle cx="448" cy="768" r="2.8"/>
+    <circle cx="576" cy="768" r="2.8"/><circle cx="704" cy="768" r="2.8"/>
+    <circle cx="832" cy="768" r="2.8"/><circle cx="960" cy="768" r="2.8"/>
+    <circle cx="128" cy="896" r="2.8"/><circle cx="256" cy="896" r="2.8"/>
+    <circle cx="384" cy="896" r="2.8"/><circle cx="512" cy="896" r="2.8"/>
+    <circle cx="640" cy="896" r="2.8"/><circle cx="768" cy="896" r="2.8"/>
+    <circle cx="896" cy="896" r="2.8"/>
+  </g>
+
+  <!-- Glass top shine bar -->
+  <ellipse cx="512" cy="70" rx="360" ry="62"
+    fill="url(#glassShine)" opacity="0.55"/>
+
+</g>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LAYER 2 — NETWORK SKELETON (behind symbol)
+═══════════════════════════════════════════════════════════ -->
+
+<!-- Faint bounding web (cross-connections between outer nodes) -->
+<g opacity="0.18" stroke="#1E4FC8" stroke-width="1.2" fill="none">
+  <!-- Horizontal top bar -->
+  <line x1="170" y1="254" x2="854" y2="254"/>
+  <!-- Vertical left bar -->
+  <line x1="170" y1="254" x2="182" y2="804"/>
+  <!-- Vertical right bar -->
+  <line x1="854" y1="254" x2="842" y2="804"/>
+  <!-- Horizontal bottom bar -->
+  <line x1="182" y1="804" x2="842" y2="804"/>
+  <!-- Top to top-center node -->
+  <line x1="512" y1="254" x2="512" y2="148"/>
+</g>
+
+<!-- Primary network lines (brighter, glowing) -->
+<g filter="url(#lineGlow)" fill="none">
+  <!-- Diamond top → top node -->
+  <line x1="512" y1="318" x2="512" y2="168"
+    stroke="#00E5FF" stroke-width="2.2" stroke-opacity="0.55"/>
+  <!-- Diamond left → TL node -->
+  <line x1="364" y1="415" x2="182" y2="268"
+    stroke="#29B6F6" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Diamond right → TR node -->
+  <line x1="660" y1="415" x2="842" y2="268"
+    stroke="#29B6F6" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Bubble bottom-left → BL node -->
+  <line x1="420" y1="692" x2="194" y2="792"
+    stroke="#7C4DFF" stroke-width="1.8" stroke-opacity="0.5"/>
+  <!-- Bubble bottom-right → BR node -->
+  <line x1="604" y1="692" x2="830" y2="792"
+    stroke="#7C4DFF" stroke-width="1.8" stroke-opacity="0.5"/>
+</g>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LAYER 3 — NETWORK NODES
+═══════════════════════════════════════════════════════════ -->
+
+<!-- TOP node (largest, brightest) -->
+<circle cx="512" cy="148" r="32" fill="#00E5FF" opacity="0.12" filter="url(#glowUltra)"/>
+<circle cx="512" cy="148" r="18" fill="url(#nodeCyan)" filter="url(#glowStrong)"/>
+<circle cx="512" cy="148" r="8"  fill="#E0F7FA"/>
+
+<!-- TOP-LEFT node -->
+<circle cx="170" cy="254" r="24" fill="#29B6F6" opacity="0.14" filter="url(#glowStrong)"/>
+<circle cx="170" cy="254" r="13" fill="url(#nodeCyan)" filter="url(#glow)"/>
+<circle cx="170" cy="254" r="5.5" fill="#B2EBF2"/>
+
+<!-- TOP-RIGHT node -->
+<circle cx="854" cy="254" r="24" fill="#29B6F6" opacity="0.14" filter="url(#glowStrong)"/>
+<circle cx="854" cy="254" r="13" fill="url(#nodeCyan)" filter="url(#glow)"/>
+<circle cx="854" cy="254" r="5.5" fill="#B2EBF2"/>
+
+<!-- BOTTOM-LEFT node -->
+<circle cx="182" cy="804" r="20" fill="#7C4DFF" opacity="0.18" filter="url(#glowStrong)"/>
+<circle cx="182" cy="804" r="11" fill="url(#nodePurple)" filter="url(#glow)"/>
+<circle cx="182" cy="804" r="4.5" fill="#E1BEE7"/>
+
+<!-- BOTTOM-RIGHT node -->
+<circle cx="842" cy="804" r="20" fill="#7C4DFF" opacity="0.18" filter="url(#glowStrong)"/>
+<circle cx="842" cy="804" r="11" fill="url(#nodePurple)" filter="url(#glow)"/>
+<circle cx="842" cy="804" r="4.5" fill="#E1BEE7"/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LAYER 4 — MAIN SYMBOL
+═══════════════════════════════════════════════════════════ -->
+
+<!-- Symbol ambient glow halo -->
+<ellipse cx="512" cy="504" rx="230" ry="210"
+  fill="#1A3DCC" opacity="0.13" filter="url(#glowUltra)"/>
+
+<!-- ─── GRADUATION CAP (Diamond mortarboard — top view) ─── -->
+
+<!-- Cap: filled glass body -->
+<polygon points="512,318 660,415 512,512 364,415"
+  fill="#0A1550" fill-opacity="0.65"/>
+
+<!-- Cap: gradient border (primary glow outline) -->
+<polygon points="512,318 660,415 512,512 364,415"
+  fill="none" stroke="url(#capGrad)" stroke-width="4.5"
+  stroke-linejoin="round" filter="url(#glow)"/>
+
+<!-- Cap: inner glass highlight (top-left edge shimmer) -->
+<polygon points="512,332 644,415 512,498 380,415"
+  fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.10"/>
+
+<!-- Cap: subtle center cross (gives depth) -->
+<line x1="364" y1="415" x2="660" y2="415"
+  stroke="url(#capGrad)" stroke-width="1.2" stroke-opacity="0.28"/>
+<line x1="512" y1="318" x2="512" y2="512"
+  stroke="url(#capGrad)" stroke-width="1.2" stroke-opacity="0.28"/>
+
+<!-- ─── CENTER ORB (cap button / AI neural core) ─── -->
+
+<!-- Outer pulse ring -->
+<circle cx="512" cy="415" r="42"
+  fill="url(#capGrad)" opacity="0.12" filter="url(#glowUltra)"/>
+<!-- Mid glow -->
+<circle cx="512" cy="415" r="28"
+  fill="url(#orbGrad)" opacity="0.22" filter="url(#glowStrong)"/>
+<!-- Core circle -->
+<circle cx="512" cy="415" r="19"
+  fill="url(#orbGrad)" filter="url(#glow)"/>
+<!-- Bright center -->
+<circle cx="512" cy="415" r="9"
+  fill="#E1F5FE"/>
+<!-- Specular highlight -->
+<circle cx="507" cy="410" r="4"
+  fill="#ffffff" opacity="0.70"/>
+
+<!-- ─── TASSEL (Gold) ─── -->
+
+<!-- Tassel string from right diamond corner -->
+<path d="M 660 415 C 705 432 720 498 708 552"
+  fill="none" stroke="#FFD600" stroke-width="3.2"
+  stroke-linecap="round" filter="url(#goldGlow)" opacity="0.92"/>
+
+<!-- Tassel binding knot -->
+<circle cx="708" cy="552" r="10" fill="#FFD600" opacity="0.88" filter="url(#goldGlow)"/>
+<circle cx="708" cy="552" r="5.5" fill="#FFF176"/>
+
+<!-- Tassel threads (4 strands) -->
+<g stroke="#FFD600" stroke-width="2.8" stroke-linecap="round"
+  opacity="0.88" filter="url(#goldGlow)">
+  <line x1="708" y1="562" x2="690" y2="618"/>
+  <line x1="708" y1="562" x2="703" y2="622"/>
+  <line x1="708" y1="562" x2="716" y2="621"/>
+  <line x1="708" y1="562" x2="728" y2="614"/>
+</g>
+
+<!-- ─── CHAT SPEECH BUBBLE ─── -->
+
+<!-- Bubble: glass body -->
+<rect x="388" y="540" width="248" height="152" rx="40" ry="40"
+  fill="#0A1550" fill-opacity="0.60"/>
+
+<!-- Bubble: glowing gradient border -->
+<rect x="388" y="540" width="248" height="152" rx="40" ry="40"
+  fill="none" stroke="url(#bubbleGrad)" stroke-width="4"
+  filter="url(#glow)"/>
+
+<!-- Bubble: inner glass highlight -->
+<rect x="395" y="547" width="234" height="52" rx="35" ry="35"
+  fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.09"/>
+
+<!-- Bubble tail (bottom-left pointer) -->
+<path d="M 425 692 L 390 742 L 474 692 Z"
+  fill="#0A1550" fill-opacity="0.55"/>
+<path d="M 425 692 L 390 742 L 474 692"
+  fill="none" stroke="url(#bubbleGrad)" stroke-width="4"
+  stroke-linejoin="round" filter="url(#glow)"/>
+
+<!-- Bubble: three message dots (typing / connection indicator) -->
+<circle cx="464" cy="616" r="14" fill="url(#bubbleGrad)"
+  filter="url(#lineGlow)" opacity="0.92"/>
+<circle cx="512" cy="616" r="14" fill="url(#bubbleGrad)"
+  filter="url(#lineGlow)" opacity="0.65"/>
+<circle cx="560" cy="616" r="14" fill="url(#bubbleGrad)"
+  filter="url(#lineGlow)" opacity="0.38"/>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LAYER 5 — POLISH & FRAME
+═══════════════════════════════════════════════════════════ -->
+
+<g clip-path="url(#iconRound)">
+  <!-- Top glass shine (glassmorphism top edge) -->
+  <ellipse cx="512" cy="55" rx="380" ry="55"
+    fill="#ffffff" fill-opacity="0.048"/>
+
+  <!-- Bottom vignette (darkens edges slightly) -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+    <stop offset="60%"  stop-color="#000000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+  </radialGradient>
+  <rect width="1024" height="1024" fill="url(#vignette)"/>
+
+  <!-- Border inner glow ring -->
+  <rect x="2" y="2" width="1020" height="1020" rx="228"
+    fill="none"
+    stroke="url(#capGrad)" stroke-width="2.5" stroke-opacity="0.22"/>
+</g>
+
+</svg>

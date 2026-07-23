@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Connect — Brand Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #04060F;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Arial, sans-serif;
+    color: #E0E8FF;
+    min-height: 100vh;
+    padding: 40px 32px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .header h1 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: #4A6FCC;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 11px;
+    color: #2A3A6A;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .divider {
+    width: 64px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #2979FF, transparent);
+    margin: 20px auto;
+  }
+
+  /* ── SECTION ───────────────────────────────────────── */
+  .section {
+    margin-bottom: 64px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #2979FF;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-left: 4px;
+  }
+
+  /* ── LOGO FULL ─────────────────────────────────────── */
+  .logo-showcase {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(41, 121, 255, 0.14);
+    box-shadow:
+      0 0 60px rgba(10, 20, 80, 0.7),
+      0 0 120px rgba(41, 121, 255, 0.06),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .logo-showcase img, .logo-showcase object {
+    width: 100%;
+    display: block;
+  }
+
+  /* ── ICON GRID ─────────────────────────────────────── */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+  }
+
+  .icon-card {
+    border-radius: 20px;
+    padding: 28px 20px 20px;
+    background: rgba(12, 16, 48, 0.55);
+    border: 1px solid rgba(41, 121, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  .icon-card img, .icon-card object {
+    display: block;
+    border-radius: inherit;
+  }
+
+  .icon-card .size-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #3A5AAA;
+    text-transform: uppercase;
+  }
+
+  /* ── SIZES ─────────────────────────────────────────── */
+  .sz-256 { width: 256px; height: 256px; border-radius: 56px; }
+  .sz-128 { width: 128px; height: 128px; border-radius: 28px; }
+  .sz-64  { width: 64px;  height: 64px;  border-radius: 14px; }
+  .sz-48  { width: 48px;  height: 48px;  border-radius: 10px; }
+  .sz-32  { width: 32px;  height: 32px;  border-radius: 7px;  }
+
+  /* ── DARK / LIGHT BACKGROUNDS ──────────────────────── */
+  .bg-dark  { background: #07091E; }
+  .bg-mid   { background: #1A1D40; }
+  .bg-light { background: #EEF2FF; }
+  .bg-white { background: #FFFFFF; }
+
+  .bg-showcase {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(41,121,255,0.12);
+  }
+  .bg-tile {
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bg-tile img, .bg-tile object {
+    width: 96px; height: 96px;
+    border-radius: 20px;
+    display: block;
+  }
+
+  /* ── COLORS PALETTE ────────────────────────────────── */
+  .palette {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    border-radius: 14px;
+    padding: 18px 20px 14px;
+    flex: 1;
+    min-width: 120px;
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .swatch-block {
+    width: 100%;
+    height: 52px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .swatch-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #C8D8FF;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .swatch-hex {
+    font-size: 10px;
+    color: #4A6099;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* ── TYPOGRAPHY SPECIMEN ────────────────────────────── */
+  .type-specimen {
+    background: rgba(10,14,40,0.7);
+    border: 1px solid rgba(41,121,255,0.10);
+    border-radius: 20px;
+    padding: 40px 48px;
+  }
+  .specimen-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .specimen-ai {
+    font-size: 80px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #00E5FF, #2979FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(0,200,255,0.4));
+  }
+  .specimen-connect {
+    font-size: 80px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    color: #D0DEFF;
+  }
+  .specimen-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: #3A5AAA;
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 48px 0 24px;
+    font-size: 10px;
+    color: #1E2A5E;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>AI Connect</h1>
+  <div class="divider"></div>
+  <p>Brand Identity · App Icon · Logo System</p>
+</div>
+
+<!-- ── FULL LOGO ────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-label">Full Logo</div>
+  <div class="logo-showcase">
+    <img src="logo_full.svg" alt="AI Connect Full Logo"/>
+  </div>
+</div>
+
+<!-- ── APP ICON SIZES ──────────────────────────────────────── -->
+<div class="section">
+  <div class="section-label">App Icon — Size Variants</div>
+  <div class="icon-grid">
+
+    <div class="icon-card">
+      <img src="icon_app.svg" class="sz-256" alt="256px icon"/>
+      <span class="size-label">1024 × 1024</span>
+    </div>
+
+    <div class="icon-card">
+      <img src="icon_app.svg" class="sz-128" alt="128px icon"/>
+      <span class="size-label">512 × 512</span>
+    </div>
+
+    <div class="icon-card">
+      <img src="icon_app.svg" class="sz-64" alt="64px icon"/>
+      <span class="size-label">192 × 192</span>
+    </div>
+
+    <div class="icon-card">
+      <img src="icon_app.svg" class="sz-48" alt="48px icon"/>
+      <span class="size-label">144 × 144</span>
+    </div>
+
+    <div class="icon-card">
+      <img src="icon_app.svg" class="sz-32" alt="32px icon"/>
+      <span class="size-label">96 × 96</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── BACKGROUND CONTEXTS ─────────────────────────────────── -->
+<div class="section">
+  <div class="section-label">Icon on Different Backgrounds</div>
+  <div class="bg-showcase">
+    <div class="bg-tile bg-dark">
+      <img src="icon_app.svg" alt="dark bg"/>
+    </div>
+    <div class="bg-tile bg-mid">
+      <img src="icon_app.svg" alt="mid bg"/>
+    </div>
+    <div class="bg-tile bg-light">
+      <img src="icon_app.svg" alt="light bg"/>
+    </div>
+    <div class="bg-tile bg-white">
+      <img src="icon_app.svg" alt="white bg"/>
+    </div>
+  </div>
+</div>
+
+<!-- ── TYPOGRAPHY ──────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-label">Wordmark Typography</div>
+  <div class="type-specimen">
+    <div class="specimen-row">
+      <span class="specimen-ai">AI&nbsp;</span>
+      <span class="specimen-connect">Connect</span>
+    </div>
+    <div class="specimen-tag">Smart University Platform</div>
+  </div>
+</div>
+
+<!-- ── COLOR PALETTE ──────────────────────────────────────── -->
+<div class="section">
+  <div class="section-label">Color Palette</div>
+  <div class="palette">
+
+    <div class="swatch" style="background:rgba(0,229,255,0.06)">
+      <div class="swatch-block" style="background:linear-gradient(135deg,#00E5FF,#00B8D9)"></div>
+      <div class="swatch-name">Electric Cyan</div>
+      <div class="swatch-hex">#00E5FF</div>
+    </div>
+
+    <div class="swatch" style="background:rgba(41,121,255,0.06)">
+      <div class="swatch-block" style="background:linear-gradient(135deg,#2979FF,#1565C0)"></div>
+      <div class="swatch-name">Electric Blue</div>
+      <div class="swatch-hex">#2979FF</div>
+    </div>
+
+    <div class="swatch" style="background:rgba(108,31,255,0.06)">
+      <div class="swatch-block" style="background:linear-gradient(135deg,#651FFF,#4A148C)"></div>
+      <div class="swatch-name">Deep Violet</div>
+      <div class="swatch-hex">#651FFF</div>
+    </div>
+
+    <div class="swatch" style="background:rgba(255,214,0,0.06)">
+      <div class="swatch-block" style="background:linear-gradient(135deg,#FFD600,#F9A825)"></div>
+      <div class="swatch-name">Gold (Tassel)</div>
+      <div class="swatch-hex">#FFD600</div>
+    </div>
+
+    <div class="swatch" style="background:rgba(6,9,28,0.8)">
+      <div class="swatch-block" style="background:linear-gradient(135deg,#06091C,#160840)"></div>
+      <div class="swatch-name">Deep Navy</div>
+      <div class="swatch-hex">#06091C</div>
+    </div>
+
+  </div>
+</div>
+
+<footer>AI Connect · Graduation Project 2026 · ERU University</footer>
+
+</body>
+</html>
